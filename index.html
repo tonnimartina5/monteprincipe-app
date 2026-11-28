@@ -22,6 +22,7 @@ header {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid #d5dacd;
+  gap: 12px;
 }
 
 .logo {
@@ -47,9 +48,7 @@ h2 {
   font-weight: 400;
 }
 
-p {
-  line-height: 1.6;
-}
+p { line-height: 1.6; }
 
 .subtitle {
   letter-spacing: 3px;
@@ -66,20 +65,12 @@ p {
 .card {
   padding: 30px;
   border-radius: 22px;
-  min-height: 260px;
 }
 
-.explore {
-  background: #d3dfcc;
-}
+.explore { background: #d3dfcc; }
+.play { background: #e6c6ad; }
 
-.play {
-  background: #e6c6ad;
-}
-
-.symbol {
-  font-size: 45px;
-}
+.symbol { font-size: 45px; }
 
 button {
   background: #344b3c;
@@ -92,28 +83,82 @@ button {
   margin-top: 12px;
 }
 
-button:hover {
-  opacity: 0.85;
+button:hover { opacity: 0.85; }
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
-.status {
-  font-size: 12px;
-}
+.status { font-size: 12px; }
 
-section {
-  display: none;
-}
-
-section.active {
-  display: block;
-}
+section { display: none; }
+section.active { display: block; }
 
 .game {
   background: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin: 16px 0;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #bcc9b7;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 360px;
+  margin: 25px auto;
+}
+
+.cell {
+  aspect-ratio: 1;
+  background: white;
+  border: 1px solid #d5dacd;
+  border-radius: 16px;
+  color: #344b3c;
+  font-size: 48px;
+  padding: 0;
+  margin: 0;
+}
+
+.cell:disabled { opacity: 1; }
+.cell.o { color: #b77955; }
+.cell.winner { background: #c4d8b8; }
+
+.players {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.player {
+  flex: 1;
+  text-align: center;
   padding: 20px;
   border-radius: 15px;
-  margin: 12px 0;
 }
+
+.player strong { font-size: 36px; }
+
+.room-code {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.center { text-align: center; }
 
 footer {
   padding: 30px;
@@ -168,6 +213,7 @@ footer {
 </section>
 
 <section id="explore">
+
   <button onclick="showPage('home')">← Home</button>
 
   <p class="subtitle">EXPLORE THE CAMPUS</p>
@@ -175,23 +221,28 @@ footer {
 
   <div class="card explore">
     <h2>Montepríncipe Walk</h2>
-    <p>Discover the campus through an audiovisual
-    journey combining music, history and architecture.</p>
+    <p>Discover the campus through music,
+    history and architecture.</p>
     <p>Video and audio guide coming soon.</p>
   </div>
+
 </section>
 
 <section id="play">
+
   <button onclick="showPage('home')">← Home</button>
 
   <p class="subtitle">CONNECTED STATIONS</p>
   <h1>Play Together.</h1>
 
-  <p>Choose your game and connect with another player.</p>
+  <p>Different places. Shared experiences.</p>
 
   <div class="game">
     <h2>Tic Tac Toe</h2>
-    <p>Multiplayer game — coming soon.</p>
+    <p>Challenge someone at another station.</p>
+    <button onclick="showPage('lobby')">
+      Play now →
+    </button>
   </div>
 
   <div class="game">
@@ -201,8 +252,97 @@ footer {
 
   <div class="game">
     <h2>Memory</h2>
-    <p>Discover architectural elements — coming soon.</p>
+    <p>Architectural memory game — coming soon.</p>
   </div>
+
+</section>
+
+<section id="lobby">
+
+  <button onclick="showPage('play')">← Games</button>
+
+  <p class="subtitle">MULTIPLAYER EXPERIENCE</p>
+  <h1>Tic Tac Toe.</h1>
+
+  <p>Two stations. Two players. One game.</p>
+
+  <div class="cards">
+
+    <div class="card explore">
+      <h2>Create a game</h2>
+      <p>Start a new game and share your code
+      with another player.</p>
+      <button id="createBtn" disabled>
+        Create game →
+      </button>
+    </div>
+
+    <div class="card play">
+      <h2>Join a game</h2>
+      <p>Enter the code from the other station.</p>
+
+      <input id="joinCode"
+      placeholder="Enter game code"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false">
+
+      <button id="joinBtn" disabled>
+        Join game →
+      </button>
+    </div>
+
+  </div>
+
+  <p id="lobbyMessage"></p>
+
+</section>
+
+<section id="match">
+
+  <button id="exitBtn">← Leave game</button>
+
+  <p class="subtitle">LIVE MULTIPLAYER</p>
+  <h1>Tic Tac Toe.</h1>
+
+  <p>Share this game code with the other station:</p>
+
+  <div class="room-code" id="roomCode"></div>
+
+  <button id="copyBtn">Copy game code</button>
+
+  <div class="players">
+
+    <div class="player explore">
+      <p>STATION A</p>
+      <strong>X</strong>
+      <p id="playerXStatus">Player 01</p>
+    </div>
+
+    <div class="player play">
+      <p>STATION B</p>
+      <strong>O</strong>
+      <p id="playerOStatus">Waiting...</p>
+    </div>
+
+  </div>
+
+  <h2 class="center" id="gameStatus">
+    Waiting for another player...
+  </h2>
+
+  <p class="center" id="yourSymbol"></p>
+
+  <div class="board" id="board"></div>
+
+  <p class="center" id="gameError"></p>
+
+  <div class="center">
+    <button id="resetBtn" disabled>
+      Play again
+    </button>
+  </div>
+
 </section>
 
 </main>
@@ -233,7 +373,15 @@ import { initializeApp } from
 import { getAuth, signInAnonymously } from
 "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-import { getDatabase, ref, onValue } from
+import {
+  getDatabase,
+  ref,
+  push,
+  set,
+  get,
+  onValue,
+  runTransaction
+} from
 "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -246,32 +394,316 @@ const firebaseConfig = {
   appId: "1:967285955660:web:bfe9c95a5de92e9e86a8e9"
 };
 
-const status = document.getElementById("status");
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
 
-try {
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getDatabase(app);
+const $ = id => document.getElementById(id);
 
-  await signInAnonymously(auth);
+let uid = "";
+let gameRef = null;
+let gameId = "";
+let currentGame = null;
+let unsubscribe = null;
+let online = false;
+let busy = false;
 
-  onValue(ref(db, ".info/connected"), snapshot => {
-    if (snapshot.val() === true) {
-      status.textContent = "● Connected";
-      status.style.color = "#527b63";
-    } else {
-      status.textContent = "○ Connecting...";
-      status.style.color = "#777";
-    }
-  });
+const lines = [
+  [0,1,2], [3,4,5], [6,7,8],
+  [0,3,6], [1,4,7], [2,5,8],
+  [0,4,8], [2,4,6]
+];
 
-} catch (error) {
-  status.textContent = "Connection error";
-  status.style.color = "red";
+function winningLine(board) {
+  return lines.find(line =>
+    board[line[0]] !== "-" &&
+    line.every(i => board[i] === board[line[0]])
+  );
+}
+
+function finished(board) {
+  return !!winningLine(board) || !board.includes("-");
+}
+
+function mySymbol(game) {
+  if (!game) return "";
+  if (game.playerX === uid) return "X";
+  if (game.playerO === uid) return "O";
+  return "";
+}
+
+function updateButtons() {
+  $("createBtn").disabled = !online || busy;
+  $("joinBtn").disabled = !online || busy;
+  if (currentGame) renderGame(currentGame);
+}
+
+function showError(error, id) {
+  $(id).textContent = error.message || String(error);
   console.error(error);
 }
 
-</script>
+try {
+  const credential = await signInAnonymously(auth);
+  uid = credential.user.uid;
 
+  onValue(ref(db, ".info/connected"), snapshot => {
+    online = snapshot.val() === true;
+    $("status").textContent =
+      online ? "● Connected" : "○ Connecting...";
+    $("status").style.color =
+      online ? "#527b63" : "#777";
+    updateButtons();
+  });
+
+} catch (error) {
+  $("status").textContent = "Connection error";
+  showError(error, "lobbyMessage");
+}
+
+function openGame(id) {
+  if (unsubscribe) unsubscribe();
+
+  gameId = id;
+  gameRef = ref(db, "games/" + id);
+
+  $("roomCode").textContent = id;
+  $("gameError").textContent = "";
+  $("board").replaceChildren();
+
+  showPage("match");
+
+  unsubscribe = onValue(gameRef, snapshot => {
+    currentGame = snapshot.val();
+
+    if (currentGame) {
+      renderGame(currentGame);
+    } else {
+      $("gameStatus").textContent = "Game not found";
+      $("board").replaceChildren();
+    }
+  }, error => showError(error, "gameError"));
+}
+
+$("createBtn").onclick = async () => {
+  if (!online || busy) return;
+
+  busy = true;
+  updateButtons();
+  $("lobbyMessage").textContent = "";
+
+  try {
+    const newGame = push(ref(db, "games"));
+
+    await set(newGame, {
+      playerX: uid,
+      playerO: "",
+      board: "---------",
+      turn: "X"
+    });
+
+    openGame(newGame.key);
+
+  } catch (error) {
+    showError(error, "lobbyMessage");
+  } finally {
+    busy = false;
+    updateButtons();
+  }
+};
+
+$("joinBtn").onclick = async () => {
+  if (!online || busy) return;
+
+  const id = $("joinCode").value.trim();
+
+  if (!/^[A-Za-z0-9_-]{20}$/.test(id)) {
+    $("lobbyMessage").textContent =
+      "Please enter a valid game code.";
+    return;
+  }
+
+  busy = true;
+  updateButtons();
+  $("lobbyMessage").textContent = "";
+
+  try {
+    const target = ref(db, "games/" + id);
+    const snapshot = await get(target);
+
+    if (!snapshot.exists()) {
+      throw new Error("Game not found.");
+    }
+
+    const initial = snapshot.val();
+
+    if (initial.playerX === uid ||
+        initial.playerO === uid) {
+      openGame(id);
+      return;
+    }
+
+    const result = await runTransaction(target, game => {
+      if (!game || game.playerO !== "" ||
+          game.playerX === uid) return;
+
+      return { ...game, playerO: uid };
+    });
+
+    if (!result.committed) {
+      throw new Error("This game is already full.");
+    }
+
+    openGame(id);
+
+  } catch (error) {
+    showError(error, "lobbyMessage");
+  } finally {
+    busy = false;
+    updateButtons();
+  }
+};
+
+function renderGame(game) {
+  const symbol = mySymbol(game);
+  const win = winningLine(game.board);
+  const ended = finished(game.board);
+
+  $("yourSymbol").textContent =
+    symbol ? "You are playing as " + symbol : "Spectator";
+
+  $("playerXStatus").textContent =
+    symbol === "X" ? "You" : "Player 01";
+
+  $("playerOStatus").textContent =
+    !game.playerO ? "Waiting..." :
+    symbol === "O" ? "You" : "Player 02";
+
+  if (!online) {
+    $("gameStatus").textContent = "Reconnecting...";
+  } else if (!game.playerO) {
+    $("gameStatus").textContent =
+      "Waiting for another player...";
+  } else if (win) {
+    $("gameStatus").textContent =
+      game.board[win[0]] === symbol ?
+      "You win!" : "Player " + game.board[win[0]] + " wins!";
+  } else if (ended) {
+    $("gameStatus").textContent = "It's a draw!";
+  } else {
+    $("gameStatus").textContent =
+      game.turn === symbol ? "Your turn!" : "Other player's turn";
+  }
+
+  $("board").replaceChildren();
+
+  game.board.split("").forEach((value, i) => {
+    const cell = document.createElement("button");
+
+    cell.className = "cell";
+    cell.textContent = value === "-" ? "" : value;
+    cell.setAttribute("aria-label", "Square " + (i + 1));
+
+    if (value === "O") cell.classList.add("o");
+    if (win && win.includes(i)) cell.classList.add("winner");
+
+    cell.disabled =
+      !online || busy || !game.playerO ||
+      ended || value !== "-" || game.turn !== symbol;
+
+    cell.onclick = () => makeMove(i);
+
+    $("board").appendChild(cell);
+  });
+
+  $("resetBtn").disabled =
+    !online || busy || !symbol || !game.playerO || !ended;
+}
+
+async function makeMove(index) {
+  if (!gameRef || busy || !online) return;
+
+  busy = true;
+  updateButtons();
+  $("gameError").textContent = "";
+
+  try {
+    await runTransaction(gameRef, game => {
+      if (!game) return;
+
+      const symbol = mySymbol(game);
+
+      if (!symbol || !game.playerO ||
+          game.turn !== symbol ||
+          game.board[index] !== "-" ||
+          finished(game.board)) return;
+
+      const board = game.board.split("");
+      board[index] = symbol;
+
+      return {
+        ...game,
+        board: board.join(""),
+        turn: symbol === "X" ? "O" : "X"
+      };
+    });
+
+  } catch (error) {
+    showError(error, "gameError");
+  } finally {
+    busy = false;
+    updateButtons();
+  }
+}
+
+$("resetBtn").onclick = async () => {
+  if (!gameRef || busy || !online) return;
+
+  busy = true;
+  updateButtons();
+
+  try {
+    await runTransaction(gameRef, game => {
+      if (!game || !mySymbol(game) ||
+          !game.playerO || !finished(game.board)) return;
+
+      return {
+        ...game,
+        board: "---------",
+        turn: "X"
+      };
+    });
+  } catch (error) {
+    showError(error, "gameError");
+  } finally {
+    busy = false;
+    updateButtons();
+  }
+};
+
+$("copyBtn").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(gameId);
+    $("copyBtn").textContent = "Code copied!";
+    setTimeout(() => {
+      $("copyBtn").textContent = "Copy game code";
+    }, 2000);
+  } catch {
+    $("gameError").textContent =
+      "Select and copy the game code manually.";
+  }
+};
+
+$("exitBtn").onclick = () => {
+  if (unsubscribe) unsubscribe();
+
+  unsubscribe = null;
+  gameRef = null;
+  currentGame = null;
+
+  showPage("lobby");
+};
+
+</script>
 </body>
 </html>
