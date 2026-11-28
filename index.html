@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montepríncipe — Connect & Explore</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f2e9;
+  color: #344b3c;
+}
+
+header {
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d5dacd;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 6%;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 75px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 400;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.subtitle {
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.card {
+  padding: 30px;
+  border-radius: 22px;
+  min-height: 260px;
+}
+
+.explore {
+  background: #d3dfcc;
+}
+
+.play {
+  background: #e6c6ad;
+}
+
+.symbol {
+  font-size: 45px;
+}
+
+button {
+  background: #344b3c;
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.status {
+  font-size: 12px;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+.game {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 12px 0;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MONTEPRÍNCIPE</div>
+  <div class="status" id="status">Connecting...</div>
+</header>
+
+<main>
+
+<section id="home" class="active">
+
+  <p class="subtitle">CEU SAN PABLO · MADRID</p>
+
+  <h1>Discover.<br>Connect.<br>Play.</h1>
+
+  <p>A shared experience connecting people,
+  architecture and the urban landscape.</p>
+
+  <div class="cards">
+
+    <div class="card explore">
+      <div class="symbol">◎</div>
+      <h2>Explore</h2>
+      <p>Discover Montepríncipe through music,
+      architecture and stories.</p>
+      <button onclick="showPage('explore')">
+        Start exploring →
+      </button>
+    </div>
+
+    <div class="card play">
+      <div class="symbol">◇</div>
+      <h2>Play Together</h2>
+      <p>Connect with people at another station
+      and share a playful experience.</p>
+      <button onclick="showPage('play')">
+        Let's play →
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section id="explore">
+  <button onclick="showPage('home')">← Home</button>
+
+  <p class="subtitle">EXPLORE THE CAMPUS</p>
+  <h1>Walk & Listen.</h1>
+
+  <div class="card explore">
+    <h2>Montepríncipe Walk</h2>
+    <p>Discover the campus through an audiovisual
+    journey combining music, history and architecture.</p>
+    <p>Video and audio guide coming soon.</p>
+  </div>
+</section>
+
+<section id="play">
+  <button onclick="showPage('home')">← Home</button>
+
+  <p class="subtitle">CONNECTED STATIONS</p>
+  <h1>Play Together.</h1>
+
+  <p>Choose your game and connect with another player.</p>
+
+  <div class="game">
+    <h2>Tic Tac Toe</h2>
+    <p>Multiplayer game — coming soon.</p>
+  </div>
+
+  <div class="game">
+    <h2>Draw Together</h2>
+    <p>Collaborative drawing — coming soon.</p>
+  </div>
+
+  <div class="game">
+    <h2>Memory</h2>
+    <p>Discover architectural elements — coming soon.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MONTEPRÍNCIPE · TALLER PROJECT · CEU
+</footer>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll("section").forEach(s => {
+    s.classList.remove("active");
+  });
+  document.getElementById(page).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+if (location.hash === "#explore") {
+  showPage("explore");
+}
+</script>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import { getAuth, signInAnonymously } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import { getDatabase, ref, onValue } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBw86fxFUU886nKrtBA0kMjbOLU1vUOwF0",
+  authDomain: "monteprincipe-app.firebaseapp.com",
+  databaseURL: "https://monteprincipe-app-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "monteprincipe-app",
+  storageBucket: "monteprincipe-app.firebasestorage.app",
+  messagingSenderId: "967285955660",
+  appId: "1:967285955660:web:bfe9c95a5de92e9e86a8e9"
+};
+
+const status = document.getElementById("status");
+
+try {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  await signInAnonymously(auth);
+
+  onValue(ref(db, ".info/connected"), snapshot => {
+    if (snapshot.val() === true) {
+      status.textContent = "● Connected";
+      status.style.color = "#527b63";
+    } else {
+      status.textContent = "○ Connecting...";
+      status.style.color = "#777";
+    }
+  });
+
+} catch (error) {
+  status.textContent = "Connection error";
+  status.style.color = "red";
+  console.error(error);
+}
+
+</script>
+
+</body>
+</html>
