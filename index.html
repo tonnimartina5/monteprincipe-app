@@ -48,7 +48,9 @@ h2 {
   font-weight: 400;
 }
 
-p { line-height: 1.6; }
+p {
+  line-height: 1.6;
+}
 
 .subtitle {
   letter-spacing: 3px;
@@ -67,10 +69,17 @@ p { line-height: 1.6; }
   border-radius: 22px;
 }
 
-.explore { background: #d3dfcc; }
-.play { background: #e6c6ad; }
+.explore {
+  background: #d3dfcc;
+}
 
-.symbol { font-size: 45px; }
+.play {
+  background: #e6c6ad;
+}
+
+.symbol {
+  font-size: 45px;
+}
 
 button {
   background: #344b3c;
@@ -83,17 +92,26 @@ button {
   margin-top: 12px;
 }
 
-button:hover { opacity: 0.85; }
+button:hover {
+  opacity: 0.85;
+}
 
 button:disabled {
   opacity: 0.5;
   cursor: default;
 }
 
-.status { font-size: 12px; }
+.status {
+  font-size: 12px;
+}
 
-section { display: none; }
-section.active { display: block; }
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
 
 .game {
   background: white;
@@ -130,9 +148,17 @@ input {
   margin: 0;
 }
 
-.cell:disabled { opacity: 1; }
-.cell.o { color: #b77955; }
-.cell.winner { background: #c4d8b8; }
+.cell:disabled {
+  opacity: 1;
+}
+
+.cell.o {
+  color: #b77955;
+}
+
+.cell.winner {
+  background: #c4d8b8;
+}
 
 .players {
   display: flex;
@@ -147,7 +173,9 @@ input {
   border-radius: 15px;
 }
 
-.player strong { font-size: 36px; }
+.player strong {
+  font-size: 36px;
+}
 
 .room-code {
   background: white;
@@ -158,13 +186,39 @@ input {
   user-select: all;
 }
 
-.center { text-align: center; }
+.center {
+  text-align: center;
+}
+
+.error {
+  color: #a23c32;
+  overflow-wrap: anywhere;
+}
 
 footer {
   padding: 30px;
   text-align: center;
   font-size: 11px;
   letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  main {
+    padding: 25px 6%;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .player {
+    padding: 12px;
+  }
 }
 </style>
 </head>
@@ -210,6 +264,7 @@ footer {
     </div>
 
   </div>
+
 </section>
 
 <section id="explore">
@@ -269,16 +324,22 @@ footer {
   <div class="cards">
 
     <div class="card explore">
+
       <h2>Create a game</h2>
+
       <p>Start a new game and share your code
       with another player.</p>
+
       <button id="createBtn" disabled>
         Create game →
       </button>
+
     </div>
 
     <div class="card play">
+
       <h2>Join a game</h2>
+
       <p>Enter the code from the other station.</p>
 
       <input id="joinCode"
@@ -290,11 +351,12 @@ footer {
       <button id="joinBtn" disabled>
         Join game →
       </button>
+
     </div>
 
   </div>
 
-  <p id="lobbyMessage"></p>
+  <p id="lobbyMessage" class="error"></p>
 
 </section>
 
@@ -335,7 +397,7 @@ footer {
 
   <div class="board" id="board"></div>
 
-  <p class="center" id="gameError"></p>
+  <p class="center error" id="gameError"></p>
 
   <div class="center">
     <button id="resetBtn" disabled>
@@ -352,17 +414,22 @@ footer {
 </footer>
 
 <script>
+
 function showPage(page) {
+
   document.querySelectorAll("section").forEach(s => {
     s.classList.remove("active");
   });
+
   document.getElementById(page).classList.add("active");
+
   window.scrollTo(0, 0);
 }
 
 if (location.hash === "#explore") {
   showPage("explore");
 }
+
 </script>
 
 <script type="module">
@@ -385,6 +452,7 @@ import {
 "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
 const firebaseConfig = {
+
   apiKey: "AIzaSyBw86fxFUU886nKrtBA0kMjbOLU1vUOwF0",
   authDomain: "monteprincipe-app.firebaseapp.com",
   databaseURL: "https://monteprincipe-app-default-rtdb.europe-west1.firebasedatabase.app",
@@ -392,6 +460,7 @@ const firebaseConfig = {
   storageBucket: "monteprincipe-app.firebasestorage.app",
   messagingSenderId: "967285955660",
   appId: "1:967285955660:web:bfe9c95a5de92e9e86a8e9"
+
 };
 
 const app = initializeApp(firebaseConfig);
@@ -409,162 +478,239 @@ let online = false;
 let busy = false;
 
 const lines = [
-  [0,1,2], [3,4,5], [6,7,8],
-  [0,3,6], [1,4,7], [2,5,8],
-  [0,4,8], [2,4,6]
+  [0,1,2],
+  [3,4,5],
+  [6,7,8],
+  [0,3,6],
+  [1,4,7],
+  [2,5,8],
+  [0,4,8],
+  [2,4,6]
 ];
 
 function winningLine(board) {
+
   return lines.find(line =>
     board[line[0]] !== "-" &&
     line.every(i => board[i] === board[line[0]])
   );
+
 }
 
 function finished(board) {
+
   return !!winningLine(board) || !board.includes("-");
+
 }
 
 function mySymbol(game) {
+
   if (!game) return "";
   if (game.playerX === uid) return "X";
   if (game.playerO === uid) return "O";
+
   return "";
+
 }
 
 function updateButtons() {
+
   $("createBtn").disabled = !online || busy;
   $("joinBtn").disabled = !online || busy;
-  if (currentGame) renderGame(currentGame);
+
+  if (currentGame) {
+    renderGame(currentGame);
+  }
+
 }
 
-function showError(error, id) {
-  $(id).textContent = error.message || String(error);
+function showError(error, id, action = "") {
+
+  $(id).textContent =
+    (action ? action + ": " : "") +
+    (error.message || String(error));
+
   console.error(error);
+
 }
 
 try {
+
   const credential = await signInAnonymously(auth);
+
   uid = credential.user.uid;
 
   onValue(ref(db, ".info/connected"), snapshot => {
+
     online = snapshot.val() === true;
+
     $("status").textContent =
       online ? "● Connected" : "○ Connecting...";
+
     $("status").style.color =
       online ? "#527b63" : "#777";
+
     updateButtons();
+
   });
 
 } catch (error) {
+
   $("status").textContent = "Connection error";
-  showError(error, "lobbyMessage");
+
+  showError(error, "lobbyMessage", "Authentication");
+
 }
 
 function openGame(id) {
+
   if (unsubscribe) unsubscribe();
 
   gameId = id;
   gameRef = ref(db, "games/" + id);
 
+  currentGame = null;
+
   $("roomCode").textContent = id;
   $("gameError").textContent = "";
+  $("gameStatus").textContent = "Loading game...";
   $("board").replaceChildren();
 
   showPage("match");
 
   unsubscribe = onValue(gameRef, snapshot => {
+
     currentGame = snapshot.val();
 
     if (currentGame) {
+
       renderGame(currentGame);
+
     } else {
+
       $("gameStatus").textContent = "Game not found";
       $("board").replaceChildren();
+
     }
-  }, error => showError(error, "gameError"));
+
+  }, error => showError(error, "gameError", "Read game"));
+
 }
 
 $("createBtn").onclick = async () => {
+
   if (!online || busy) return;
 
   busy = true;
+
   updateButtons();
+
   $("lobbyMessage").textContent = "";
 
   try {
+
     const newGame = push(ref(db, "games"));
 
     await set(newGame, {
+
       playerX: uid,
       playerO: "",
       board: "---------",
       turn: "X"
+
     });
 
     openGame(newGame.key);
 
   } catch (error) {
-    showError(error, "lobbyMessage");
+
+    showError(error, "lobbyMessage", "Create game");
+
   } finally {
+
     busy = false;
     updateButtons();
+
   }
+
 };
 
 $("joinBtn").onclick = async () => {
+
   if (!online || busy) return;
 
   const id = $("joinCode").value.trim();
 
   if (!/^[A-Za-z0-9_-]{20}$/.test(id)) {
+
     $("lobbyMessage").textContent =
       "Please enter a valid game code.";
+
     return;
+
   }
 
   busy = true;
   updateButtons();
+
   $("lobbyMessage").textContent = "";
 
+  let action = "Read game";
+
   try {
+
     const target = ref(db, "games/" + id);
+
     const snapshot = await get(target);
 
     if (!snapshot.exists()) {
+
       throw new Error("Game not found.");
+
     }
 
     const initial = snapshot.val();
 
-    if (initial.playerX === uid ||
-        initial.playerO === uid) {
+    if (
+      initial.playerX === uid ||
+      initial.playerO === uid
+    ) {
+
       openGame(id);
       return;
+
     }
 
-    const result = await runTransaction(target, game => {
-      if (!game || game.playerO !== "" ||
-          game.playerX === uid) return;
+    if (initial.playerO !== "") {
 
-      return { ...game, playerO: uid };
-    });
-
-    if (!result.committed) {
       throw new Error("This game is already full.");
+
     }
+
+    action = "Join game";
+
+    await set(
+      ref(db, "games/" + id + "/playerO"),
+      uid
+    );
 
     openGame(id);
 
   } catch (error) {
-    showError(error, "lobbyMessage");
+
+    showError(error, "lobbyMessage", action);
+
   } finally {
+
     busy = false;
     updateButtons();
+
   }
+
 };
 
 function renderGame(game) {
+
   const symbol = mySymbol(game);
   const win = winningLine(game.board);
   const ended = finished(game.board);
@@ -580,130 +726,220 @@ function renderGame(game) {
     symbol === "O" ? "You" : "Player 02";
 
   if (!online) {
+
     $("gameStatus").textContent = "Reconnecting...";
+
   } else if (!game.playerO) {
+
     $("gameStatus").textContent =
       "Waiting for another player...";
+
   } else if (win) {
+
     $("gameStatus").textContent =
       game.board[win[0]] === symbol ?
-      "You win!" : "Player " + game.board[win[0]] + " wins!";
+      "You win!" :
+      "Player " + game.board[win[0]] + " wins!";
+
   } else if (ended) {
+
     $("gameStatus").textContent = "It's a draw!";
+
   } else {
+
     $("gameStatus").textContent =
-      game.turn === symbol ? "Your turn!" : "Other player's turn";
+      game.turn === symbol ?
+      "Your turn!" :
+      "Other player's turn";
+
   }
 
   $("board").replaceChildren();
 
   game.board.split("").forEach((value, i) => {
+
     const cell = document.createElement("button");
 
     cell.className = "cell";
+
     cell.textContent = value === "-" ? "" : value;
+
     cell.setAttribute("aria-label", "Square " + (i + 1));
 
-    if (value === "O") cell.classList.add("o");
-    if (win && win.includes(i)) cell.classList.add("winner");
+    if (value === "O") {
+      cell.classList.add("o");
+    }
+
+    if (win && win.includes(i)) {
+      cell.classList.add("winner");
+    }
 
     cell.disabled =
-      !online || busy || !game.playerO ||
-      ended || value !== "-" || game.turn !== symbol;
+      !online ||
+      busy ||
+      !game.playerO ||
+      ended ||
+      value !== "-" ||
+      game.turn !== symbol;
 
     cell.onclick = () => makeMove(i);
 
     $("board").appendChild(cell);
+
   });
 
   $("resetBtn").disabled =
-    !online || busy || !symbol || !game.playerO || !ended;
+    !online ||
+    busy ||
+    !symbol ||
+    !game.playerO ||
+    !ended;
+
 }
 
 async function makeMove(index) {
+
   if (!gameRef || busy || !online) return;
 
   busy = true;
+
   updateButtons();
+
   $("gameError").textContent = "";
 
   try {
-    await runTransaction(gameRef, game => {
+
+    const result = await runTransaction(gameRef, game => {
+
       if (!game) return;
 
       const symbol = mySymbol(game);
 
-      if (!symbol || !game.playerO ||
-          game.turn !== symbol ||
-          game.board[index] !== "-" ||
-          finished(game.board)) return;
+      if (
+        !symbol ||
+        !game.playerO ||
+        game.turn !== symbol ||
+        game.board[index] !== "-" ||
+        finished(game.board)
+      ) return;
 
       const board = game.board.split("");
+
       board[index] = symbol;
 
       return {
+
         ...game,
         board: board.join(""),
         turn: symbol === "X" ? "O" : "X"
+
       };
-    });
+
+    }, { applyLocally: false });
+
+    if (!result.committed) {
+
+      $("gameError").textContent =
+        "Move not accepted. Please try again.";
+
+    }
 
   } catch (error) {
-    showError(error, "gameError");
+
+    showError(error, "gameError", "Make move");
+
   } finally {
+
     busy = false;
     updateButtons();
+
   }
+
 }
 
 $("resetBtn").onclick = async () => {
+
   if (!gameRef || busy || !online) return;
 
   busy = true;
+
   updateButtons();
 
+  $("gameError").textContent = "";
+
   try {
+
     await runTransaction(gameRef, game => {
-      if (!game || !mySymbol(game) ||
-          !game.playerO || !finished(game.board)) return;
+
+      if (
+        !game ||
+        !mySymbol(game) ||
+        !game.playerO ||
+        !finished(game.board)
+      ) return;
 
       return {
+
         ...game,
         board: "---------",
         turn: "X"
+
       };
-    });
+
+    }, { applyLocally: false });
+
   } catch (error) {
-    showError(error, "gameError");
+
+    showError(error, "gameError", "Reset game");
+
   } finally {
+
     busy = false;
     updateButtons();
+
   }
+
 };
 
 $("copyBtn").onclick = async () => {
+
   try {
+
     await navigator.clipboard.writeText(gameId);
+
     $("copyBtn").textContent = "Code copied!";
+
     setTimeout(() => {
+
       $("copyBtn").textContent = "Copy game code";
+
     }, 2000);
+
   } catch {
+
     $("gameError").textContent =
       "Select and copy the game code manually.";
+
   }
+
 };
 
 $("exitBtn").onclick = () => {
+
+  if (busy) return;
+
   if (unsubscribe) unsubscribe();
 
   unsubscribe = null;
   gameRef = null;
   currentGame = null;
+  gameId = "";
 
   showPage("lobby");
+
 };
 
 </script>
+
 </body>
 </html>
